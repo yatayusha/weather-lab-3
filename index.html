@@ -11,6 +11,61 @@
         <h1>Прогноз погоды</h1>
         <button id="refresh-btn" type="button">Обновить</button>
     </header>
-    <main id="app"></main>
+
+    <main class="main">
+    <nav class="tabs" id="tabs" aria-label="Города">
+      <button class="tab tab--active" type="button">Текущее местоположение</button>
+      <button class="tab" type="button">Москва</button>
+      <button class="tab-add" id="add-city-btn" type="button">+ Добавить город</button>
+    </nav>
+
+    <form class="city-form" id="city-form" autocomplete="off" novalidate>
+      <label class="city-form__label" for="city-input">Город</label>
+      <div class="city-form__row">
+        <div class="autocomplete">
+          <input class="input" id="city-input" type="text" placeholder="Начните вводить название">
+          <ul class="autocomplete__list" id="city-suggestions">
+            <li class="autocomplete__item">Москва, Россия</li>
+            <li class="autocomplete__item">Мурманск, Россия</li>
+          </ul>
+        </div>
+        <button class="btn btn--primary" type="submit">Добавить</button>
+      </div>
+      <p class="city-form__error" id="city-error">Такой город не найден</p>
+    </form>
+
+    <div class="state state--loading" id="state-loading">Загрузка...</div>
+    <div class="state state--error" id="state-error">
+      <p>Не удалось получить прогноз</p>
+      <button class="btn" type="button">Повторить</button>
+    </div>
+
+    <section class="forecast" id="forecast">
+      <article class="card card--today">
+        <h2 class="card__day">Сегодня</h2>
+        <div class="card__icon">☀️</div>
+        <p class="card__temp">+18°</p>
+        <p class="card__desc">Ясно</p>
+        <p class="card__meta">Мин +10° · Ветер 3 м/с</p>
+      </article>
+
+      <article class="card">
+        <h2 class="card__day">Завтра</h2>
+        <div class="card__icon">⛅</div>
+        <p class="card__temp">+16°</p>
+        <p class="card__desc">Облачно</p>
+        <p class="card__meta">Мин +9° · Ветер 4 м/с</p>
+      </article>
+
+      <article class="card">
+        <h2 class="card__day">Послезавтра</h2>
+        <div class="card__icon">🌧️</div>
+        <p class="card__temp">+12°</p>
+        <p class="card__desc">Дождь</p>
+        <p class="card__meta">Мин +8° · Ветер 6 м/с</p>
+      </article>
+      
+    </section>
+  </main>
     <script type="module" src="js/main.js"></script>
 </body>
